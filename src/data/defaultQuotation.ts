@@ -63,7 +63,7 @@ export const createDefaultQuotation = (): Quotation => ({
     lineItems: [
       {
         description:
-          'Supply and installation of 3.00KW of On Grid System\n 600x5 panels,3000 watts AC OnGrid Inverter\n (SOLPLANET/Equivalent) and Installation Kit',
+          'Supply and installation of 3.00KW of On Grid System\n 600x5 panels,3000 watts AC OnGrid Inverter\n (HAVELS/Equivalent) and Installation Kit',
         qty: '1',
         amount: 209000,
       },
@@ -78,8 +78,8 @@ export const createDefaultQuotation = (): Quotation => ({
 
   bom: {
     items: [
-      { name: 'PS-TOPCON /SOLITECH 570-610WATT', qty: '5 qty' },
-      { name: 'SOLARAYAAN/Involtics/Equivalent 3000S-S2', qty: '1 qty' },
+      { name: 'PS-TOPCON /HAVELS/ADANI 570-610WATT', qty: '5 qty' },
+      { name: 'HAVELS/LIVGUARD/Equivalent 3000S-S2', qty: '1 qty' },
       { name: 'Copper Bonded Earth Rod 14mm - 100 Microns (3 Feet )', qty: '3 qty' },
       { name: 'Isolator 1Ph', qty: '1 qty' },
       { name: 'Saddle 50mm', qty: '25 qty' },
@@ -132,12 +132,12 @@ export const createDefaultQuotation = (): Quotation => ({
       'Ensure that all payments are accompanied by the relevant invoice or reference number for smooth processing.',
     ],
     accountName: 'BION RENEWABLE ENERGY SOLAR SERVICES',
-    bankName: '',
-    branch: '',
+    bankName: 'SBI BANK',
+    branch: 'PAINAVU',
     accountNumber: '',
-    ifsc: '',
+    ifsc: 'SBIN0070027',
     refundText:
-      'For a refund request, customers should send an email to info@bionindia.com or call +91 96453 22221. Please include the reason for cancellation and your full bank account details. The refund will be processed and reflected in your account within 7 business days.',
+      'For a refund request, customers should send an email to bionenergykerala@gmail.com or call +91 94964 44207. Please include the reason for cancellation and your full bank account details. The refund will be processed and reflected in your account within 7 business days.',
     qrText: 'For online payments, please scan the QR code to make your payment for the project',
     qrCaption: 'BION RENEWABLE ENERGY SOLAR SERVICES',
   },
@@ -167,7 +167,7 @@ export const createDefaultQuotation = (): Quotation => ({
       { title: 'Prompt Assistance:', text: 'In the context of a call center means providing immediate and efficient support to customers when they reach out for help or information. This involves minimizing wait times, quickly connecting customers with knowledgeable representatives, and resolving their inquiries or issues in a timely manner. By ensuring prompt assistance, call centers contribute to customer satisfaction and retention while maintaining high service standards.' },
     ],
     whyRight: [
-      { title: 'Customer Satisfaction:', text: 'Serving over 7000 customers across Kerala, we prioritize delivering satisfaction and reliability' },
+      { title: 'Customer Satisfaction:', text: 'Serving over 700 customers across Kerala, we prioritize delivering satisfaction and reliability' },
       { title: 'Government Approvals:', text: "We're empaneled with MNRE (PM SURYA GHAR), KSEB, and ANERT subsidy schemes, ensuring compliance and credibility" },
       { title: 'Customer Application:', text: "We monitor your plant to ensure it's functioning correctly and check alarms through our exclusive mobile app. Using the app, you can raise support tickets, request additional services, extend warranties, and order cleaning services. With our app, we guarantee that your solar plant operates smoothly. If any issues arise, our head office is promptly notified, and we resolve the problem. Relax and enjoy our services by choosing BION" },
     ],
@@ -176,11 +176,11 @@ export const createDefaultQuotation = (): Quotation => ({
   },
 
   achievements: {
-    tagline: ['26+ YEARS EXPERIENCE', 'MOST TRUSTED SOLAR BRAND', '7000+ HAPPY CUSTOMERS'],
+    tagline: ['26+ YEARS EXPERIENCE', 'MOST TRUSTED SOLAR BRAND', '700+ HAPPY CUSTOMERS'],
     paragraph:
       'For over 26 years, we have been delivering high-quality solar and water solutions, backed by our extensive experience and commitment to excellence. Our long-standing presence in the renewable energy sector further reinforces our reliability and dedication to customer satisfaction.',
     completedHeading: 'We have successfully completed',
-    completedBig: '19000+KW and continuing...',
+    completedBig: '2000+KW and continuing...',
     projects: [
       { capacity: '3.5MW', name: 'Soura Rooftop Project(KSEB)\nAll over Kerala' },
       { capacity: '500KW', name: 'NIMS Medicity\nTrivandrum,Kerala' },
@@ -331,14 +331,14 @@ export const createDefaultQuotation = (): Quotation => ({
   },
 
   company: {
-    name: 'BION Water & Energy Solutions',
-    footerText: 'BIONINDIA.COM',
-    coverContactLine: 'www.bionindia.com | info@bionindia.com',
+    name: 'BION RENEWABLE ENERGY',
+    footerText: 'bion.org.in',
+    coverContactLine: 'www.bion.org.in | bionenergykerala@gmail.com',
     offices: [
-      { title: 'Head Office', lines: '2nd Floor, Regency Mall, Mamom,\nAttingal, Trivandrum, Kerala – 695104\nContact: +91 96453 22221, +91 96453 22227' },
-      { title: 'Regional Office', lines: 'Ittoop Tower\nKaryamparambu Signal Jn.\nAngamaly, Ernakulam\n+91 96453 22226, +91 96453 22224' },
-      { title: 'Branch Office', lines: 'BION Water & Energy Solutions\nSri Sri Arcade\nRoom No: 13/824, Kammanthara Road\nVadakkenchery, Palakkad, 678683' },
-      { title: 'Registered Office', lines: 'Josephine Villa\nAnjengo P.O\nTrivandrum, Kerala\n695309' },
+      { title: 'Head Office', lines: 'Bion Renewable Energy Solar Service Mullassery Building Vanjikavala , Ayyappa Temple Rd. \nCheruthoni kerala 685602 - Idukki - All over south india contact: 9496444207, 9961811502  sales@bion.combv https://bion.org.in' },
+      { title: 'Registered Office', lines: ' Ecomateenergy XIX/544B, Peniel Building, Near Reliance Pump, M.C. Road, Perumbavoor, Ernakulam Dist., Kerala, India- 683 542 Contact: 8590934736,701214216' },
+      { title: '' ,lines:''},
+      { title: '' ,lines:''},
     ],
   },
 

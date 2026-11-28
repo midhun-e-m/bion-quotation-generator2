@@ -33,14 +33,33 @@ export default function Bank({ q }: { q: Quotation }) {
       {[314.4, 346.6, 378.5, 410.4].map((y, i) => (
         <Box key={i} x={38.9} y={y} w={522.2} h={1} bg={RULE} />
       ))}
-      <Box x={294.2} y={284.2} w={1} h={164.6} bg={RULE} />
+      <Box x={270} y={284.2} w={1} h={164.6} bg={RULE} />
       <Txt x={67} y={254} s={14.2} weight={500} color={C.white}>Bank Details</Txt>
       {rows.map(([l, v, y], i) => (
-        <View key={i}>
-          <Txt x={94} y={y} s={14.0} weight={500} color="#000" w={195}>{l}</Txt>
-          <Txt x={326} y={y} s={14.0} weight={500} color="#000" w={235}>{v}</Txt>
-        </View>
-      ))}
+  <View key={i}>
+    <Txt
+      x={65}
+      y={y}
+      s={13}
+      weight={500}
+      color="#000"
+      w={195}
+    >
+      {l}
+    </Txt>
+
+    <Txt
+      x={290}
+      y={y}
+      s={12}
+      weight={500}
+      color="#000"
+      w={255}
+    >
+      {v}
+    </Txt>
+  </View>
+))}
 
       <Col x={40} top={469.9 + 1.2} w={500}>
         <Para text={b.refundText} s={10.1} lh={15} weight={BW} />
