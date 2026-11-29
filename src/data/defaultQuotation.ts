@@ -55,8 +55,8 @@ export const createDefaultQuotation = (): Quotation => ({
       'We eagerly await your order confirmation and are excited about the opportunity to contribute to your goal of creating eco-friendly and cost-effective buildings through our advanced solar technology solutions. If you have any questions or need further clarifications, please feel free to contact us at your convenience.',
     closingText2:
       'Thank you for considering our proposal. We are committed to providing you with the highest level of service and attention throughout this project.',
-    signOff: 'For BION WATER & ENERGY SOLUTIONS',
-    signatory: 'BION Water & Energy Solutions',
+    signOff: 'For BION RENEWABLE ENERGY',
+    signatory: 'BION RENEWABLE ENERGY',
   },
 
   pricing: {
