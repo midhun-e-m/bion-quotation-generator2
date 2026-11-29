@@ -32,9 +32,9 @@ export const createDefaultQuotation = (): Quotation => ({
 
   project: {
     capacityKw: 3,
-    coverCapacity: '3.00 KW ,PAHAL,\nTopcon,\nSOLPLANET/Equivalent',
+    coverCapacity: '3.00 KW ,HAVELS,\nTopcon,\nHAVELS/Equivalent',
     coverProjectType: 'Pm-Suryaghar\nflat-roof',
-    letterTitle: 'PS-TOPCON /SOLITECH 570-610WATT,Topcon,3.00KW',
+    letterTitle: 'PS-TOPCON /HAVELS 570-610WATT,Topcon,3.00KW',
     proposalTitle: 'PAHAL Topcon,3.00 KW, On Grid,Pm-Suryaghar project Proposal',
     projectHeading: '3.00KW On Grid Solar Project Under PM SuryaGhar Scheme Residential Project',
     projectSubheading: 'Includes design,supply,installation,testing and commissioning',
@@ -128,7 +128,7 @@ export const createDefaultQuotation = (): Quotation => ({
 
   bank: {
     intro: [
-      'Please make all payments in the form of Cheque, Demand Draft (DD), NEFT, or RTGS, in favor of M/s BION Water & Energy Solutions. We also support UPI payments, net banking, credit cards, debit cards, and digital wallets. Please note that additional transaction charges may apply for credit/debit card payments from the payment gateways. We accept international cards as well, with slightly higher transaction charges than domestic transactions.',
+      'Please make all payments in the form of Cheque, Demand Draft (DD), NEFT, or RTGS, in favor of M/s BION RENEWABLE ENERGY. We also support UPI payments, net banking, credit cards, debit cards, and digital wallets. Please note that additional transaction charges may apply for credit/debit card payments from the payment gateways. We accept international cards as well, with slightly higher transaction charges than domestic transactions.',
       'Ensure that all payments are accompanied by the relevant invoice or reference number for smooth processing.',
     ],
     accountName: 'BION RENEWABLE ENERGY SOLAR SERVICES',
