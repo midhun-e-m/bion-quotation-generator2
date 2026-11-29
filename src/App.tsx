@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuotationStore } from './store/quotationStore';
-import { readPrefillFromUrl, clearPrefillFromUrl, mergeQuotation, fromDashboardPayload } from './utils/prefill';
+import { readPrefillFromUrl, clearPrefillFromUrl, mergeQuotation, fromDashboardPayload, detectDashboardSystemType } from './utils/prefill';
+import { createQuotationTemplate } from './data/quotationTemplates';
 import GeneratePdfButton from './components/quotation/GeneratePdfButton';
 import PdfPreview from './components/quotation/PdfPreview';
 import { BankSection, BomSection, CompanySection, ContentSection, CustomerSection, FeesSection, PricingSection, ProjectSection, RoiSection } from './components/quotation/sections/Sections';
@@ -32,9 +33,10 @@ export default function App() {
   useEffect(() => {
     const payload = readPrefillFromUrl();
     if (payload) {
-      const patch = fromDashboardPayload(payload);
-      const current = useQuotationStore.getState().quotation;
-      loadQuotation(mergeQuotation(current, patch));
+      const systemType = detectDashboardSystemType(payload) ?? '3KW';
+      const template = createQuotationTemplate(systemType);
+      const patch = fromDashboardPayload({ ...payload, systemType });
+      loadQuotation(mergeQuotation(template, patch));
       clearPrefillFromUrl();
       setPrefilled(true);
     }
@@ -69,7 +71,7 @@ export default function App() {
       {prefilled && (
         <div className="bg-emerald-50 border-b border-emerald-200 px-6 py-2 text-xs text-emerald-700 flex items-center justify-between gap-2">
           <span className="flex items-center gap-2">
-            <FileText size={13} /> Customer and project details were prefilled from the dashboard. Review before
+            <FileText size={13} /> Customer and project details were prefilled from the dashboard using the selected {quotation.project.capacityKw} kW template. Review before
             generating the PDF.
           </span>
           <button onClick={() => setPrefilled(false)} className="text-emerald-500 hover:text-emerald-700">

@@ -16,13 +16,16 @@ export default function Letter({ q }: { q: Quotation }) {
       <Txt x={70} y={80.8} s={15.2} font="helvb" color={C.orange} w={500}>{p.letterTitle}</Txt>
       <Box x={70} y={101.5} w={455} h={1} bg="#A1A5B7" />
 
-      <Txt x={50} y={118.4} s={12} font="helv" color="#000" w={300} lh={20}>
-        {`${c.name}\n${c.address}\n${c.phone}\n${c.locality},${c.district}\n${c.state} ${c.pincode} ,India`}
+      {/* Compact customer block: addresses may contain embedded line breaks.
+          A tighter line height prevents the final address line from colliding
+          with the Project heading below. */}
+      <Txt x={50} y={118.4} s={10.5} font="helv" color="#000" w={305} lh={15}>
+        {`${c.name}\n${c.address}\n${c.phone}\n${c.locality}, ${c.district}\n${c.state} ${c.pincode}, India`}
       </Txt>
       <Txt x={370} y={118.4} s={12} font="helv" color="#000" w={190}>{q.generatedOn}</Txt>
 
-      <Txt x={48} y={212} s={14.4} weight={600} color={C.green}>Project</Txt>
-      <Txt x={50} y={243} s={12} font="helvb" color="#000" w={500} lh={20}>{`${p.projectHeading}\n${p.projectSubheading}`}</Txt>
+      <Txt x={48} y={220} s={14.4} weight={600} color={C.green}>Project</Txt>
+      <Txt x={50} y={249} s={12} font="helvb" color="#000" w={500} lh={19}>{`${p.projectHeading}\n${p.projectSubheading}`}</Txt>
 
       <Col x={48} top={303.9 + 0.12 * S} w={490}>
         <Para text={p.greeting} s={S} lh={LH} weight={700} gap={LH} />

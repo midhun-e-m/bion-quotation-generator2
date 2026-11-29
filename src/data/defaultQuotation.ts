@@ -172,7 +172,7 @@ export const createDefaultQuotation = (): Quotation => ({
       { title: 'Customer Application:', text: "We monitor your plant to ensure it's functioning correctly and check alarms through our exclusive mobile app. Using the app, you can raise support tickets, request additional services, extend warranties, and order cleaning services. With our app, we guarantee that your solar plant operates smoothly. If any issues arise, our head office is promptly notified, and we resolve the problem. Relax and enjoy our services by choosing BION" },
     ],
     offices:
-      "With offices conveniently located in **Trivandrum,Ernakulam,Kollam,Alapuzha,Kottayam,Palakkad,Malapuram and Kannur**, we're accessible and ready to assist you in your renewable energy journey. Let's work together towards a greener, sustainable future.",
+      "We conveniently provide services in  **Trivandrum,Ernakulam,Kollam,Alapuzha,Kottayam,Palakkad,Malapuram and Kannur**, we're accessible and ready to assist you in your renewable energy journey. Let's work together towards a greener, sustainable future.",
   },
 
   achievements: {
