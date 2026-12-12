@@ -11,6 +11,9 @@ const RULE = '#A1A5B7';
 const GREY = '#808080';
 const TABLE_TOP = 386.4;
 const TABLE_BOTTOM = 663;
+const ROW_HEIGHT = 25;
+const EMPTY_ROW_COUNT = Math.ceil((TABLE_BOTTOM - TABLE_TOP) / ROW_HEIGHT);
+const CELL_TEXT = { fontFamily: 'Helvetica-Bold', fontSize: 9.7, color: GREY, lineHeight: 1.4 };
 
 function Label({ s, label, value, color = W }: { s: number; label: string; value: string; color?: string }) {
   return (
@@ -25,24 +28,6 @@ export default function Proposal({ q }: { q: Quotation }) {
   const c = q.customer;
   const total = getTotalPayable(q);
   const rows = q.pricing.lineItems;
-  const rowH = (desc: string) => {
-    const n = desc.split('\n').length;
-    return n <= 1 ? 25 : 20 * n + 15;
-  };
-  // fill with blank rows up to the fixed table bottom
-  let used = 0;
-  const heights: number[] = [];
-  rows.forEach((r) => {
-    const h = rowH(r.description);
-    heights.push(h);
-    used += h;
-  });
-  const blanks: number[] = [];
-  while (TABLE_TOP + used + 0.01 < TABLE_BOTTOM) {
-    const h = Math.min(25, TABLE_BOTTOM - (TABLE_TOP + used));
-    blanks.push(h);
-    used += h;
-  }
 
   const rightRows: [string, string, number][] = [
     ['Consumer number:', c.consumerNumber, 128.4],
@@ -105,26 +90,16 @@ export default function Proposal({ q }: { q: Quotation }) {
       ))}
       <View style={{ position: 'absolute', left: 27.2, top: TABLE_TOP, width: 542, height: TABLE_BOTTOM - TABLE_TOP, overflow: 'hidden' }}>
         <View style={{ position: 'absolute', left: 0, top: 0, width: 542, height: 1, backgroundColor: RULE }} />
-        {[...heights, ...blanks].map((h, i, all) => {
-          const top = all.slice(0, i).reduce((a, b) => a + b, 0);
-          const item = rows[i];
-          return (
-            <View key={i} style={{ position: 'absolute', left: 0, top, width: 542, height: h }}>
-              <View style={{ position: 'absolute', left: 0, bottom: 0, width: 542, height: 1, backgroundColor: RULE }} />
-              {item ? (
-                <>
-                  <Text style={{ position: 'absolute', left: 80 - 27.2, top: h > 25 ? 17.1 : 9.9, width: 330, fontFamily: 'Helvetica-Bold', fontSize: 9.7, color: GREY, lineHeight: 20 / 9.7 }}>
-                    {item.description}
-                  </Text>
-                  <Text style={{ position: 'absolute', left: 430 - 27.2, top: h > 25 ? 17.1 : 9.9, fontFamily: 'Helvetica-Bold', fontSize: 9.7, color: GREY }}>{item.qty}</Text>
-                  <Text style={{ position: 'absolute', left: 500 - 27.2, top: h > 25 ? 17.1 : 9.9, fontFamily: 'Helvetica-Bold', fontSize: 9.7, color: GREY }}>
-                    {`${item.amount.toFixed(2)} INR`}
-                  </Text>
-                </>
-              ) : null}
-            </View>
-          );
-        })}
+        {rows.map((item, i) => (
+          <View key={i} style={{ flexDirection: 'row', flexShrink: 0, minHeight: ROW_HEIGHT, paddingVertical: 5, paddingLeft: 80 - 27.2, borderBottomWidth: 1, borderBottomColor: RULE }}>
+            <Text style={{ ...CELL_TEXT, width: 330, marginRight: 20 }}>{item.description.replace(/\\n/g, '\n')}</Text>
+            <Text style={{ ...CELL_TEXT, width: 70 }}>{item.qty}</Text>
+            <Text style={{ ...CELL_TEXT, width: 69.2 }}>{`${item.amount.toFixed(2)} INR`}</Text>
+          </View>
+        ))}
+        {Array.from({ length: EMPTY_ROW_COUNT }, (_, i) => (
+          <View key={`empty-${i}`} style={{ height: ROW_HEIGHT, flexShrink: 0, borderBottomWidth: 1, borderBottomColor: RULE }} />
+        ))}
         {[64.2 - 27.2, 416 - 27.2, 471 - 27.2].map((x, i) => (
           <View key={i} style={{ position: 'absolute', left: x, top: 0, width: 1, height: TABLE_BOTTOM - TABLE_TOP, backgroundColor: RULE }} />
         ))}

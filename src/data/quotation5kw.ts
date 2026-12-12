@@ -30,7 +30,7 @@ export const create5KwQuotation = (): Quotation => {
       lineItems: [
         {
           description:
-            'Supply and installation of 5.00KW of On Grid System\\n 600x8 panels,5000 watts AC OnGrid Inverter\\n (HAVELS/Equivalent) and Installation Kit',
+            'Supply and installation of 5.00KW of On Grid System\n600x8 panels,5000 watts AC OnGrid Inverter\n(HAVELS/Equivalent) and Installation Kit',
           qty: '1',
           amount: 330000,
         },

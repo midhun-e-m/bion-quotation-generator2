@@ -5,11 +5,12 @@ import planet from '../assets/pdf/save-planet.png';
 import qr from '../assets/pdf/qr.png';
 import onOffGrid from '../assets/pdf/onoffgrid.jpg';
 import singleLine from '../assets/pdf/sld.png';
+import { formatGeneratedOn } from '../utils/calculations';
 
 /** Default quotation: every field is prefilled from the reference proposal PDF. */
-export const createDefaultQuotation = (): Quotation => ({
-  date: '2026-07-01',
-  generatedOn: '08 Jul 2026 04:08 pm',
+export const createDefaultQuotation = (now = new Date()): Quotation => ({
+  date: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
+  generatedOn: formatGeneratedOn(now),
   referenceNumber: '',
 
   customer: {

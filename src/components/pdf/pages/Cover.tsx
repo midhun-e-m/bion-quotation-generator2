@@ -32,7 +32,7 @@ export default function Cover({ q }: { q: Quotation }) {
       <Txt x={154} y={425.4} s={16} weight={600} color="#000">Prepared For</Txt>
       <Txt x={369} y={425.4} s={16} weight={600} color="#000">Project Capacity</Txt>
       <Txt x={158} y={452.4} s={13} font="helvb" color="#000" w={205}>{c.name}</Txt>
-      <Txt x={158} y={473.3} s={12} font="helv" color="#000" w={150} lh={20}>{`${c.address}\n${c.consumerNumber}\n${c.phone}`}</Txt>
+      <Txt x={158} y={473.3} s={12} font="helv" color="#000" w={150} lh={20}>{[c.address, c.phone].filter(Boolean).join('\n')}</Txt>
       <Txt x={370} y={463.0} s={12} font="helvb" color="#000" w={175} lh={20}>{capLines.join('\n')}</Txt>
       <Txt x={154} y={539.4} s={16} weight={600} color="#000">Quote Info</Txt>
       <Txt x={158} y={563.3} s={12} font="helv" color="#000" w={200} lh={20}>{`${q.date}\n${q.referenceNumber}`}</Txt>
