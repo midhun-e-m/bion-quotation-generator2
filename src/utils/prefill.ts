@@ -1,9 +1,8 @@
 // Receives the flat JSON payload sent by the BION dashboard through ?data=...
 import type { Quotation } from '../types/quotation';
+import { isSystemType, SYSTEM_CAPACITIES, type SystemType } from '../data/quotationTemplates';
 
 const PREFILL_PARAM = 'data';
-
-export type DashboardSystemType = '3KW' | '5KW';
 
 export interface DashboardQuotationPayload {
   customerName?: string;
@@ -22,7 +21,7 @@ export interface DashboardQuotationPayload {
   itemName?: string;
   tags?: string;
   amount?: number;
-  systemType?: DashboardSystemType;
+  systemType?: SystemType;
 }
 
 export interface QuotationPrefillPatch {
@@ -55,19 +54,17 @@ export function clearPrefillFromUrl(): void {
 /** Explicit systemType wins; tags/name are a backwards-compatible fallback. */
 export function detectDashboardSystemType(
   payload: DashboardQuotationPayload,
-): DashboardSystemType | null {
-  if (payload.systemType === '3KW' || payload.systemType === '5KW') {
-    return payload.systemType;
-  }
+): SystemType | null {
+  const explicit = typeof payload.systemType === 'string' ? payload.systemType.toUpperCase().replace(/\s/g, '') : '';
+  if (isSystemType(explicit)) return explicit;
 
   const text = `${payload.tags ?? ''} ${payload.itemName ?? ''}`;
-  const match = text.match(/(\\d+(?:\\.\\d+)?)\\s*KW/i);
+  const match = text.match(/([0-9]+(?:[.][0-9]+)?)\s*KW/i);
   if (!match) return null;
 
   const kw = Number.parseFloat(match[1]);
-  if (kw >= 2.5 && kw < 4.5) return '3KW';
-  if (kw >= 4.5 && kw <= 5.5) return '5KW';
-  return null;
+  const nearest = `${Math.round(kw)}KW`;
+  return isSystemType(nearest) ? nearest : null;
 }
 
 export function fromDashboardPayload(payload: DashboardQuotationPayload): QuotationPrefillPatch {
@@ -96,14 +93,8 @@ export function fromDashboardPayload(payload: DashboardQuotationPayload): Quotat
   if (Object.keys(customer).length) patch.customer = customer;
 
   const project: Partial<Quotation['project']> = {};
-  const capacityMatch = `${payload.tags ?? ''} ${payload.itemName ?? ''}`.match(
-    /(\\d+(?:\\.\\d+)?)\\s*KW/i,
-  );
-  const capacity = payload.systemType
-    ? (payload.systemType === '5KW' ? 5 : 3)
-    : capacityMatch
-      ? Number.parseFloat(capacityMatch[1])
-      : undefined;
+  const systemType = detectDashboardSystemType(payload);
+  const capacity = systemType ? SYSTEM_CAPACITIES[systemType] : undefined;
 
   if (capacity && Number.isFinite(capacity)) {
     project.capacityKw = capacity;

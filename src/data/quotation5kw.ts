@@ -1,5 +1,6 @@
 import type { Quotation } from '../types/quotation';
 import { createDefaultQuotation } from './defaultQuotation';
+import { pmSuryaGharSubsidy } from '../utils/calculations';
 
 /**
  * 5 kW BION quotation defaults transcribed from the supplied 27 Nov 2026
@@ -8,20 +9,24 @@ import { createDefaultQuotation } from './defaultQuotation';
  * Customer-specific fields intentionally remain generic; the dashboard
  * payload should provide the actual customer details.
  */
-export const create5KwQuotation = (): Quotation => {
+export const createSolarQuotation = (capacityKw: number): Quotation => {
   const base = createDefaultQuotation();
+  const capacity = capacityKw.toFixed(2);
+  const inverterWatts = capacityKw * 1000;
+  const isReference = capacityKw === 5;
+  const panelCount = isReference ? 8 : Math.ceil(inverterWatts / 600);
 
   return {
     ...base,
 
     project: {
       ...base.project,
-      capacityKw: 5,
-      coverCapacity: '5.00 KW ,HAVELS,\nTopcon,\nHAVELS/Equivalent',
+      capacityKw,
+      coverCapacity: `${capacity} KW ,HAVELS,\nTopcon,\nHAVELS/Equivalent`,
       coverProjectType: 'Pm-Suryaghar\nflat-roof',
-      letterTitle: 'PS-TOPCON /HAVELS 570-610WATT,Topcon,5.00KW',
-      proposalTitle: 'HAVELS Topcon,5.00 KW, On Grid,Pm-Suryaghar project Proposal',
-      projectHeading: '5.00KW On Grid Solar Project Under PM SuryaGhar Scheme Residential Project',
+      letterTitle: `PS-TOPCON /HAVELS 570-610WATT,Topcon,${capacity}KW`,
+      proposalTitle: `HAVELS Topcon,${capacity} KW, On Grid,Pm-Suryaghar project Proposal`,
+      projectHeading: `${capacity}KW On Grid Solar Project Under PM SuryaGhar Scheme Residential Project`,
       projectSubheading: 'Includes design,supply,installation,testing and commissioning',
     },
 
@@ -30,35 +35,35 @@ export const create5KwQuotation = (): Quotation => {
       lineItems: [
         {
           description:
-            'Supply and installation of 5.00KW of On Grid System\n600x8 panels,5000 watts AC OnGrid Inverter\n(HAVELS/Equivalent) and Installation Kit',
+            `Supply and installation of ${capacity}KW of On Grid System\n600x${panelCount} panels,${inverterWatts} watts AC OnGrid Inverter\n(HAVELS/Equivalent) and Installation Kit`,
           qty: '1',
-          amount: 330000,
+          amount: isReference ? 330000 : 0,
         },
-        { description: 'flat-roof Roof for 5.00 KW (Appolo GP Guage 16)', qty: '1', amount: 0 },
+        { description: `flat-roof Roof for ${capacity} KW (Appolo GP Guage 16)`, qty: '1', amount: 0 },
       ],
       additionalPrice: 0,
-      subsidy: 78000,
+      subsidy: pmSuryaGharSubsidy(capacityKw),
       scheme: 'Pm-Suryaghar',
     },
 
     bom: {
       ...base.bom,
       items: [
-        { name: 'PS-TOPCON /HAVELS/ADANI 570-610WATT', qty: '8 qty' },
-        { name: 'HAVELS/LIVGUARD/Equivalent 5000S-S2', qty: '1 qty' },
+        { name: 'PS-TOPCON /HAVELS/ADANI 570-610WATT', qty: `${panelCount} qty` },
+        { name: isReference ? 'HAVELS/LIVGUARD/Equivalent 5000S-S2' : `HAVELS/LIVGUARD/Equivalent ${inverterWatts} W On-Grid Inverter`, qty: '1 qty' },
         { name: 'Copper Bonded Earth Rod 14mm - 100 Microns (3 Feet )', qty: '3 qty' },
-        { name: 'Isolator 1Ph', qty: '1 qty' },
+        { name: isReference ? 'Isolator 1Ph' : 'Isolator (match system phase)', qty: '1 qty' },
         { name: 'Saddle 50mm', qty: 'As required' },
-        { name: 'Earthing Compound1kW-5kW "5KG', qty: '1 qty' },
-        { name: 'HAVELLS-ACDB-SP-1KW-5KW', qty: '1 qty' },
+        { name: isReference ? 'Earthing Compound1kW-5kW "5KG' : 'Earthing Compound', qty: isReference ? '1 qty' : 'As Required' },
+        { name: isReference ? 'HAVELLS-ACDB-SP-1KW-5KW' : 'HAVELLS ACDB (match inverter rating and phase)', qty: '1 qty' },
         { name: 'LIGHTNING ARRESTOR SINGLE SPIKE', qty: '1 qty' },
         { name: 'SS Terminal Strip', qty: '1 qty' },
-        { name: 'HAVELLS-DCDB-SP-1KW-5KW', qty: '1 qty' },
-        { name: 'Meter Board 1Ph', qty: '1 qty' },
-        { name: 'Solar Meter 1Ph', qty: '1 qty' },
+        { name: isReference ? 'HAVELLS-DCDB-SP-1KW-5KW' : 'HAVELLS DCDB (match PV string configuration)', qty: '1 qty' },
+        { name: isReference ? 'Meter Board 1Ph' : 'Meter Board (match system phase)', qty: '1 qty' },
+        { name: isReference ? 'Solar Meter 1Ph' : 'Solar Meter (match system phase)', qty: '1 qty' },
         { name: 'Earth Pit Chambers-SP', qty: '3 qty' },
-        { name: 'End Clamp 40mm', qty: '16 qty' },
-        { name: 'MC4 Connector Pair', qty: '2 qty' },
+        { name: 'End Clamp 40mm', qty: isReference ? '16 qty' : 'As Required' },
+        { name: 'MC4 Connector Pair', qty: isReference ? '2 qty' : 'As Required' },
         { name: 'CRANBERRY/Equivalent - acCable', qty: 'As required' },
         { name: 'CRANBERRY/Equivalent - dcCable', qty: 'As required' },
         { name: 'MISCELLANEOUS/Equivalent - aluminumCableEarthing 50 sqm', qty: 'As Required' },
@@ -68,7 +73,7 @@ export const create5KwQuotation = (): Quotation => {
 
     fees: {
       ...base.fees,
-      registrationFee: 5900,
+      registrationFee: base.fees.registrationFee / base.project.capacityKw * capacityKw,
     },
 
     // The reference quotation uses 10%, then 80%, 15% and 5% of the
@@ -98,3 +103,5 @@ export const create5KwQuotation = (): Quotation => {
     },
   };
 };
+
+export const create5KwQuotation = (): Quotation => createSolarQuotation(5);
