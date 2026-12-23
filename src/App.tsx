@@ -149,6 +149,9 @@ export default function App() {
               </button>
             </div>
             <p className="mt-2 text-xs text-slate-500">Applying a preset replaces quotation settings and keeps customer details, dates and the reference number.</p>
+            {quotation.project.capacityKw !== 3 && quotation.project.capacityKw !== 5 && (
+              <p className="mt-2 text-xs text-slate-600">Review the price, fees and equipment quantities copied from the 5 kW reference before exporting.</p>
+            )}
           </div>
           <CustomerSection />
           <ProjectSection />
