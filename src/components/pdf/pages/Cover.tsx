@@ -5,6 +5,7 @@ import { Box, Clip, Img, Txt, LOGO } from '../ui';
 import { C } from '../theme';
 import badges from '../../../assets/pdf/cover-badges.png';
 
+
 const GREEN = '#0B3B8C';
 
 export default function Cover({ q }: { q: Quotation }) {

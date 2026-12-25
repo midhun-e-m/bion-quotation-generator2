@@ -1,6 +1,7 @@
 import type { Quotation } from '../types/quotation';
 import logo from '../assets/pdf/bion-logo-pdf.png';
 import coverPhoto from '../assets/pdf/cover-photo.jpg';
+import stamp from '../assets/pdf/bion-seal.png';
 import planet from '../assets/pdf/save-planet.png';
 import qr from '../assets/pdf/qr.png';
 import onOffGrid from '../assets/pdf/onoffgrid.jpg';
@@ -36,7 +37,7 @@ export const createDefaultQuotation = (now = new Date()): Quotation => ({
     coverCapacity: '3.00 KW ,HAVELS,\nTopcon,\nHAVELS/Equivalent',
     coverProjectType: 'Pm-Suryaghar\nflat-roof',
     letterTitle: 'PS-TOPCON /HAVELS 570-610WATT,Topcon,3.00KW',
-    proposalTitle: 'PAHAL Topcon,3.00 KW, On Grid,Pm-Suryaghar project Proposal',
+    proposalTitle: 'HAVELS Topcon,3.00 KW, On Grid,Pm-Suryaghar project Proposal',
     projectHeading: '3.00KW On Grid Solar Project Under PM SuryaGhar Scheme Residential Project',
     projectSubheading: 'Includes design,supply,installation,testing and commissioning',
     greeting: 'Dear Sir/Madam,',
@@ -135,7 +136,7 @@ export const createDefaultQuotation = (now = new Date()): Quotation => ({
     accountName: 'BION RENEWABLE ENERGY SOLAR SERVICES',
     bankName: 'SBI BANK',
     branch: 'PAINAVU',
-    accountNumber: '',
+    accountNumber: '67359957055',
     ifsc: 'SBIN0070027',
     refundText:
       'For a refund request, customers should send an email to bionenergykerala@gmail.com or call +91 94964 44207. Please include the reason for cancellation and your full bank account details. The refund will be processed and reflected in your account within 7 business days.',
@@ -343,7 +344,7 @@ export const createDefaultQuotation = (now = new Date()): Quotation => ({
     ],
   },
 
-  images: { logo, coverPhoto, stamp: '', planet, qr, onOffGrid, singleLine },
+  images: { logo, coverPhoto, stamp, planet, qr, onOffGrid, singleLine },
 });
 
 export const defaultQuotation = createDefaultQuotation();
